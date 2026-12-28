@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Samhita Gadamsetty, backend engineer</title>
+<meta name="description" content="Samhita Gadamsetty builds backend systems with language models inside them. Try working demos of an LLM gateway, a payment processor, a churn predictor and a game.">
+<meta property="og:title" content="Samhita Gadamsetty, backend engineer">
+<meta property="og:description" content="Backend systems with language models inside them, with demos you can try.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ff6b3d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the projects</a>
+<header class="hero">
+  <nav class="wrap" aria-label="Main">
+    <a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="wrap hero-text">
+    <h1>Samhita Gadamsetty</h1>
+    <p>I'm a backend engineer. I build APIs and event pipelines, and the caching and guardrails that make AI features practical to run.</p>
+    <p class="links"><a class="btn" href="mailto:samhitagadamsetty@gmail.com">Email me</a><a class="btn quiet" href="https://github.com/gsam99">GitHub</a><a class="btn quiet" href="https://linkedin.com/in/samhitagadamsetty">LinkedIn</a></p>
+  </div>
+  <div class="pipes" aria-hidden="true"><svg viewBox="200 0 500 640" preserveAspectRatio="xMaxYMid meet">
+    <g fill="none" stroke-width="46"><path stroke="#ffe9dc" d="M250-900V210Q250 290 330 290H1500"/><path stroke="#2e1633" d="M340-900V120Q340 200 420 200H1500"/><path stroke="#2e1633" d="M250 1500V460Q250 380 330 380H1500"/><path stroke="#ffe9dc" d="M340 1500V550Q340 470 420 470H1500"/></g>
+    <g fill="#ff6b3d"><circle r="12" style="offset-path:path('M250-60V210Q250 290 330 290H760');animation-delay:-1.2s"/><circle r="12" style="offset-path:path('M340-60V120Q340 200 420 200H760');animation-delay:-2.1s"/><circle r="12" style="offset-path:path('M250 700V460Q250 380 330 380H760');animation-delay:-4.4s"/><circle r="12" style="offset-path:path('M340 700V550Q340 470 420 470H760');animation-delay:-3.2s"/></g>
+    <rect x="490" y="140" width="124" height="390" rx="36" fill="#ffc83d"/>
+    <g fill="#2e1633"><circle cx="552" cy="200" r="16"/><circle cx="552" cy="290" r="16"/><circle cx="552" cy="380" r="16"/><circle cx="552" cy="470" r="16"/></g>
+  </svg></div>
+</header>
+
+<main id="work">
+<section class="band gate" aria-labelledby="gate-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="gate-h">LLM Cost Auto-pilot</h2>
+      <p>One <code>/chat</code> API in front of OpenAI and Anthropic models. It checks each request, answers repeats from a cache, and sends the rest to a model that fits. Routing cut model costs by 10%.</p>
+      <p class="pair"><span><b>1,089 ms</b> asking a model</span><span><b class="lit">10 ms</b> from the cache</span></p>
+      <p class="tech">Python, FastAPI, LangGraph, Redis, ChromaDB, Docker</p>
+      <p class="links"><a class="btn" href="https://github.com/gsam99/Production_LLMs">Code</a><a class="btn quiet" href="https://rag-production-xcmd.onrender.com">Live demo</a></p>
+      <p class="note">The live demo can take up to a minute to wake up.</p>
+    </div>
+    <div class="demo">
+      <form id="ask"><label for="q">Send it a request</label>
+        <div class="row"><input id="q" autocomplete="off" maxlength="600" value="Compare Redis and Kafka for a job queue"><button>Send</button></div></form>
+      <div class="chips" id="tries"></div>
+      <div class="track" id="track" aria-hidden="true"><i class="line"></i><i class="done"></i><i class="ball"></i>
+        <span>Guard</span><span>Cache</span><span>Router</span><span>Model</span></div>
+      <div class="out" aria-live="polite"><h3 id="verdict"></h3><p id="why"></p><p id="seen"></p></div>
+      <label class="check"><input type="checkbox" id="down"> Take the first model provider down</label>
+      <p class="note">This runs the project's real guard, masking and routing rules in your browser. No model is called, and nothing you type leaves this page.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band midas" aria-labelledby="midas-h">
+  <div class="wrap two flip">
+    <div>
+      <h2 id="midas-h">Midas Transaction System</h2>
+      <p>A banking service that reads payments from Kafka, checks both accounts and the balance, and records each valid transfer in a ledger. Invalid payments change nothing.</p>
+      <p>I built it on JPMorgan Chase's Forage program and tested it end to end with embedded Kafka.</p>
+      <p class="tech">Java 17, Spring Boot, Kafka, JPA, H2</p>
+      <p class="links"><a class="btn" href="https://github.com/gsam99/midas-core-transaction-system">Code</a></p>
+    </div>
+    <div class="demo">
+      <div class="bank"><div><span>Sender</span><b id="from">300</b></div><div class="rail"><i id="coin"></i><i id="gateBar"></i></div><div id="toBox"><span>Recipient</span><b id="to">50</b></div></div>
+      <label class="range" for="amount">Amount <output id="amt">100</output></label><input type="range" id="amount" min="10" max="400" step="10" value="100">
+      <label class="check"><input type="checkbox" id="ghost"> Send to an account that doesn't exist</label>
+      <div class="row"><button id="pay">Send payment</button><button id="resetBank" class="quiet">Start again</button></div>
+      <p id="bankSays" aria-live="polite">The sender has 300. Try sending more than that.</p>
+      <ol id="ledger" aria-label="Ledger"></ol>
+      <p class="note">Example accounts. The real service asks a separate API for each bonus; here it's always 5.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band churn" aria-labelledby="churn-h">
+  <div class="wrap two">
+    <div>
+      <h2 id="churn-h">Customer Churn Prediction</h2>
+      <p>Predicts which energy customers are likely to leave, using 14,600 customers and 193,000 price records from a BCG dataset.</p>
+      <p>An early version scored a perfect 100% recall. That was a data leak: the same customers were in both training and test data. I fixed the split, and the live model now reaches 129 of the 284 customers who left by contacting 590 of 2,922. Picking at random would reach about 57.</p>
+      <p class="tech">Python, scikit-learn, MLflow, Optuna, FastAPI, Docker</p>
+      <p class="links"><a class="btn" href="https://churn-predictor-live.onrender.com">Try the live model</a><a class="btn quiet" href="https://github.com/gsam99/Churn_prediction">Code</a></p>
+      <p class="note">The live model can take up to a minute to wake up.</p>
+    </div>
+    <div class="demo">
+      <fieldset class="seg" id="years"><legend>How long have they been a customer?</legend></fieldset>
+      <div class="flats" id="flats" aria-hidden="true"></div>
+      <p class="says" id="churnSays" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band palm" aria-labelledby="palm-h">
+  <div class="wrap two flip">
+    <div>
+      <h2 id="palm-h">Palm Flag</h2>
+      <p>A 3D capture-the-flag game for the browser, with webcam hand tracking and two-player rooms over WebSockets. It's still in progress.</p>
+      <p class="tech">JavaScript, Three.js, MediaPipe, FastAPI</p>
+      <p class="links"><a class="btn" href="https://palm-flag-game-frontend.onrender.com">Play the real game</a><a class="btn quiet" href="https://github.com/gsam99/Palm-Flag-Game">Code</a></p>
+    </div>
+    <div class="demo">
+      <p id="palmSays" aria-live="polite">Move the hand to the red flag, then bring it back to the blue base.</p>
+      <svg id="field" viewBox="0 0 640 440" tabindex="0" role="application" aria-label="Mini capture the flag. Move the hand with your pointer or the arrow keys."></svg>
+    </div>
+  </div>
+</section>
+</main>
+
+<section class="band plain" id="experience" aria-labelledby="exp-h">
+  <div class="wrap">
+    <h2 id="exp-h">Experience</h2>
+    <div class="jobs">
+      <article><h3>Rochester Institute of Technology</h3><p class="when">Graduate Research Assistant<br>Jul 2025 to present</p>
+        <ul><li>Built a LangChain agent that searches journal papers with three tools, with guardrails that check its citations.</li>
+        <li>Led the design, development and deployment of a full-stack survey app (React, Python, PostgreSQL) that replaced manual spreadsheet work for 25+ users.</li>
+        <li>Automated the data loads behind the team's Power BI and Plotly dashboards.</li></ul></article>
+      <article><h3>Accenture</h3><p class="when">Software Engineer<br>Oct 2021 to Jul 2023</p>
+        <ul><li>Designed authentication and access control to meet HIPAA for a healthcare emergency app serving 10M+ users.</li>
+        <li>Built Django, RabbitMQ and Celery services that process HL7/FHIR records, raising throughput by 40%.</li>
+        <li>Built real-time hospital ranking on the Google Maps API, with Redis caching that lowered API costs by 20%.</li>
+        <li>Cut report generation from 15 minutes to milliseconds.</li></ul></article>
+      <article><h3>Accenture</h3><p class="when">Associate Software Engineer<br>Aug 2020 to Oct 2021</p>
+        <ul><li>Built Java Spring Boot microservices and Angular interfaces for an advertising budget dashboard, on a platform serving 5M+ client accounts.</li></ul></article>
+    </div>
+    <div class="cols">
+      <div><h2>Research and open source</h2>
+        <ul><li>First author, <a href="https://proceedings.icisna.org/conf/index.php/ICISNA/article/view/93">Advancing Breast Cancer Subtype Prediction and Mutation Analysis</a>, ICISNA 2024.</li>
+        <li>Co-authored a Mattermost thread-to-topic importer for Zulip, <a href="https://github.com/zulip/zulip/pull/40137">currently under review</a>.</li></ul></div>
+      <div><h2>Education</h2>
+        <ul><li><b>MS, Computer Science</b><br>Rochester Institute of Technology, 2024 to 2026</li>
+        <li><b>MS, Data Science</b><br>Vellore Institute of Technology, 2023 to 2024</li>
+        <li><b>BS, Computer Science</b><br>Kalinga Institute of Industrial Technology, 2016 to 2020</li>
+        <li>Microsoft Certified: Azure Fundamentals (AZ-900), 2023</li><li>RIT Saunders Leadership Academy, 2026</li></ul></div>
+      <div><h2>Tools</h2>
+        <dl><dt>Languages</dt><dd>Java, Python, JavaScript, TypeScript, SQL</dd><dt>Backend</dt><dd>Spring Boot, Hibernate, FastAPI, Django, Node.js, Kafka, RabbitMQ</dd>
+        <dt>AI</dt><dd>LangChain, LangGraph, RAG, tool calling, guardrails</dd><dt>Data</dt><dd>PostgreSQL, MySQL, SQL Server, MongoDB, Redis, DynamoDB, ChromaDB</dd>
+        <dt>Cloud</dt><dd>AWS, Azure, Docker, Linux, GitHub Actions, Jenkins</dd><dt>Frontend</dt><dd>React, Angular</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band end" id="contact"><div class="wrap">
+  <h2>I'm open to new roles</h2>
+  <p>I'm based in Rochester, NY, and open to relocating.</p>
+  <p><a class="mail" href="mailto:samhitagadamsetty@gmail.com">samhitagadamsetty@gmail.com</a></p>
+  <p class="links"><a class="btn quiet" href="https://linkedin.com/in/samhitagadamsetty">LinkedIn</a><a class="btn quiet" href="https://github.com/gsam99">GitHub</a></p>
+</div></footer>
+<script src="app.js"></script>
+</body>
+</html>
